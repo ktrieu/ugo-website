@@ -1,10 +1,11 @@
 import React from "react";
 import { FaTwitter, FaEnvelope, FaYoutube } from "react-icons/fa";
 import Layout from "../components/Layout";
+import Seo from "../components/Seo";
 
 const ContactPage: React.FC = () => {
   return (
-    <Layout title="Contact Us" path="/contact">
+    <Layout>
       <h1 className="text-primary text-6xl">Contact Us</h1>
       <div className="grid grid-cols-2 gap-4 divide-x-2">
         <div className="prose max-w-none mt-3">
@@ -42,5 +43,7 @@ const ContactPage: React.FC = () => {
     </Layout>
   );
 };
+
+export const Head = () => <Seo title="Contact Us" path="/contact" />;
 
 export default ContactPage;

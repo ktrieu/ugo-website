@@ -2,6 +2,7 @@ import { graphql, useStaticQuery } from "gatsby";
 import React, { useMemo, useState } from "react";
 
 import Layout from "../components/Layout";
+import Seo from "../components/Seo";
 import Card from "../components/Card";
 import { GraphQLImage, MarkdownFile } from "../types";
 import { GatsbyImage } from "gatsby-plugin-image";
@@ -134,7 +135,7 @@ const HistoryPage: React.FC = () => {
   const query = useStaticQuery<HistoryPageQuery>(HISTORY_PAGE_QUERY);
 
   return (
-    <Layout title="History" path="/history">
+    <Layout>
       <div className="h-screen flex flex-col py-3">
         <h1 className="text-primary text-6xl">History</h1>
         <Timeline files={query.historyFiles.nodes} />
@@ -142,5 +143,7 @@ const HistoryPage: React.FC = () => {
     </Layout>
   );
 };
+
+export const Head = () => <Seo title="History" path="/history" />;
 
 export default HistoryPage;

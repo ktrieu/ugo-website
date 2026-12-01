@@ -4,6 +4,7 @@ import * as React from "react";
 import { IconType } from "react-icons";
 import { FaBoxes, FaClock, FaInfo } from "react-icons/fa";
 import Layout from "../components/Layout";
+import Seo from "../components/Seo";
 
 interface HeroButtonProps {
   to: string;
@@ -26,7 +27,7 @@ const HeroButton: React.FC<HeroButtonProps> = (props) => {
 
 const IndexPage = () => {
   return (
-    <Layout title="Home" path="">
+    <Layout>
       <div className="relative">
         <StaticImage
           imgClassName="w-full"
@@ -48,5 +49,7 @@ const IndexPage = () => {
     </Layout>
   );
 };
+
+export const Head = () => <Seo title="Home" path="" />;
 
 export default IndexPage;

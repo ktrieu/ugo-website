@@ -1,10 +1,11 @@
 import { Link } from "gatsby";
 import React from "react";
 import Layout from "../components/Layout";
+import Seo from "../components/Seo";
 
 const Page404: React.FC = () => {
   return (
-    <Layout title="404" path="">
+    <Layout>
       <h1 className="text-primary text-9xl">404</h1>
       <h3 className="text-3xl">PAGE NOT FOUND</h3>
       <div className="mt-3 text-lg">
@@ -23,5 +24,7 @@ const Page404: React.FC = () => {
     </Layout>
   );
 };
+
+export const Head = () => <Seo title="404" path="" />;
 
 export default Page404;
