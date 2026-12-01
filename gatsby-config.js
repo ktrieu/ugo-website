@@ -50,7 +50,6 @@ module.exports = {
       __key: "content",
     },
     "gatsby-plugin-image",
-    "gatsby-plugin-react-helmet",
     "gatsby-transformer-remark",
     "gatsby-plugin-sharp",
     "gatsby-transformer-sharp",

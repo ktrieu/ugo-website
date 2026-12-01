@@ -1,6 +1,7 @@
 import React from "react";
 
 import Layout from "../../components/Layout";
+import Seo from "../../components/Seo";
 
 import { ProductQuery } from "../../types";
 import { graphql, useStaticQuery } from "gatsby";
@@ -28,10 +29,12 @@ const FinanceProductPage: React.FC = () => {
   const query = useStaticQuery<ProductQuery>(FINANCE_QUERY);
 
   return (
-    <Layout title="Finance" path="/products/finance">
+    <Layout>
       <ProductPageLayout title="Finance" products={query.products.nodes} />
     </Layout>
   );
 };
+
+export const Head = () => <Seo title="Finance" path="/products/finance" />;
 
 export default FinanceProductPage;

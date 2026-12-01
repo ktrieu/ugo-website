@@ -3,6 +3,7 @@ import React from "react";
 import Card from "../components/Card";
 import { CollapseCard } from "../components/CollapseCard";
 import Layout from "../components/Layout";
+import Seo from "../components/Seo";
 import { MarkdownFile } from "../types";
 
 interface PositionFrontmatter {
@@ -50,7 +51,7 @@ const CareersPage: React.FC = (props) => {
   const query = useStaticQuery<CareersPageQuery>(CAREERS_PAGE_QUERY);
 
   return (
-    <Layout title="Careers" path="/careers">
+    <Layout>
       <h1 className="text-primary text-6xl">Careers</h1>
       <div
         className="prose max-w-none mt-3"
@@ -82,5 +83,7 @@ const CareersPage: React.FC = (props) => {
     </Layout>
   );
 };
+
+export const Head = () => <Seo title="Careers" path="/careers" />;
 
 export default CareersPage;

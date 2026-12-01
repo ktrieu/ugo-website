@@ -2,6 +2,7 @@ import { graphql, Link, useStaticQuery } from "gatsby";
 import React from "react";
 
 import Layout from "../../components/Layout";
+import Seo from "../../components/Seo";
 import Card from "../../components/Card";
 import { GraphQLImage, MarkdownFile } from "../../types";
 import { GatsbyImage } from "gatsby-plugin-image";
@@ -105,7 +106,7 @@ const ProductsPage: React.FC = () => {
   const query = useStaticQuery<ProductsPageQuery>(PRODUCTS_PAGE_QUERY);
 
   return (
-    <Layout title="Products" path="/products">
+    <Layout>
       <h1 className="text-6xl text-primary">Products</h1>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <ProductCategoryCard
@@ -140,5 +141,7 @@ const ProductsPage: React.FC = () => {
     </Layout>
   );
 };
+
+export const Head = () => <Seo title="Products" path="/products" />;
 
 export default ProductsPage;

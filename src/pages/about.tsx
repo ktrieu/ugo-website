@@ -6,6 +6,7 @@ import { MarkdownFile, GraphQLImage } from "../types";
 import Card from "../components/Card";
 
 import Layout from "../components/Layout";
+import Seo from "../components/Seo";
 
 interface HQCardProps {
   name: string;
@@ -88,7 +89,7 @@ const AboutPage: React.FC = () => {
   const query = useStaticQuery<AboutPageQuery>(ABOUT_PAGE_QUERY);
 
   return (
-    <Layout title="About" path="/about">
+    <Layout>
       <h1 className="text-primary text-6xl">About Us</h1>
       <div
         className="prose max-w-none mt-3"
@@ -120,5 +121,7 @@ const AboutPage: React.FC = () => {
     </Layout>
   );
 };
+
+export const Head = () => <Seo title="About" path="/about" />;
 
 export default AboutPage;
